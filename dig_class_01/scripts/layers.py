@@ -389,7 +389,7 @@ class DenseLayer_v5:
             bias
         ]  # converting list to matrix for matrix operation compatibility
         self.activation = activation
-        self.der_activation = der_function(activation)
+        # self.der_activation = der_function(activation)
 
         self.num_neurons = len(weights)
         self.num_inputs = len(weights[0])
@@ -415,6 +415,7 @@ class DenseLayer_v5:
         else:
             return f"Invalid input {x}"
 
+    """
     # to design the fundamental backprop matrix
     def design_douts_by_dins() -> list[list[float]]:
         pass
@@ -431,6 +432,7 @@ class DenseLayer_v5:
             douts_by_dins = design_douts_by_dins()
             bprop_vals = mat_mul(dloss_das, mat_transpose(douts_by_dins))
             return bprop_vals
+    """
 
 
 def compare_with_numerical_gradient():
