@@ -1,6 +1,7 @@
 # Dependency folders
 scripts/__pycache__/
 venv/
+.DS_Store
 
 # Dataset files
 data/
