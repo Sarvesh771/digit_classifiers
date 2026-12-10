@@ -1,8 +1,8 @@
 import time
 import random
 from vector import dot
-from matrix import mat_transpose, mat_mul, mat_add
-from activations import identity_single, sigmoid, der_identity
+from matrix import mat_shape, mat_transpose, mat_mul, mat_add
+from activations import identity_single, identity, sigmoid, der_identity
 from losses import squared_error
 from visual import function_header, load_print, border_print_v1
 
@@ -385,8 +385,11 @@ class DenseLayer_v5:
         activation,
     ):
         self.weights = weights
-        self.bias = [bias]
+        self.bias = [
+            bias
+        ]  # converting list to matrix for matrix operation compatibility
         self.activation = activation
+        # self.der_activation = der_function(activation)
 
         self.num_neurons = len(weights)
         self.num_inputs = len(weights[0])
@@ -394,19 +397,53 @@ class DenseLayer_v5:
         self.fwd = 0
         self.bwd = 0
 
+    def layer_debug_fwd(self, x):
+        border_print_v1("Dimensions of layer properties:")
+        load_print(f"Shape of weights: {mat_shape(self.weights)}")
+        load_print(f"Shape of bias: {mat_shape(self.bias)}")
+        load_print(f"Shape of layer input: {mat_shape([x])}")
+
     def layer_forward(
         self,
         x: list[float],
     ) -> None | str:
         if len(x) == self.num_inputs:
             self.fwd = 1
-            self.x = [x]
+            self.x = [
+                x
+            ]  # TODO: to understand why inputs are stored as property of a layer?
             x_t = mat_transpose(self.x)
             self.z = mat_mul(self.weights, x_t)
+            self.bias = mat_transpose(self.bias)
             self.activation_args = mat_add(self.z, self.bias)
+            print(f"{self.activation_args}")
+            # TODO: add matrix versions of activation functions (identity works without the activation version too)
             self.a = self.activation(self.activation_args)
         else:
             return f"Invalid input {x}"
+
+    def layer_output(self):
+        border_print_v1("Layer Output:")
+        load_print(f"{self.a}")
+
+    """
+    # to design the fundamental backprop matrix
+    def design_douts_by_dins() -> list[list[float]]:
+        pass
+
+    # to design backprop for a layer represented as matrices
+    def layer_backprop(
+        self,
+        dloss_das: list[list[float]] | str,
+    ) -> list[list[float]] | str:
+        bprop_vals: list[list[float]] = []
+        if len(dloss_das[0]) != self.num_neurons:
+            return "Dimensionality Error! Check initialisation..."
+        else:
+            douts_by_dins = design_douts_by_dins()
+            bprop_vals = mat_mul(dloss_das, mat_transpose(douts_by_dins))
+            return bprop_vals
+    """
 
 
 def compare_with_numerical_gradient():
@@ -424,7 +461,7 @@ def compare_with_numerical_gradient():
     chain_rule_discovery()
 
 
-# for designing a DenseLayers as a matrix
+# for designing a DenseLayer as a matrix
 def layer_as_matrix():
     function_header("Executing layer forward operation in terms of matrices")
     x = [[2, 3, 4]]
@@ -515,7 +552,7 @@ def dense_layer_v2_forward_test():
 
 def dense_layer_v2_2_forward_test():
     function_header(
-        "Executing test cases for the forward function of dense layer version 3 class..."
+        "Executing test cases for the forward function of dense layer version 2.2 class..."
     )
     weights = [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]
     bias = 0
@@ -523,6 +560,19 @@ def dense_layer_v2_2_forward_test():
     l = DenseLayer_v2_2(2, weights, bias)
     l.forward(x)
     l.layer_output()
+
+
+def dense_layer_v5_forward_test():
+    function_header(
+        " Executing test cases for the forward function of dense layer version 5 class..."
+    )
+    weights = [[1.0, 3.0, 5.0], [2.0, 4.0, 6.0]]
+    bias = [10.0, 20.0]
+    l = DenseLayer_v5(weights, bias, identity)
+    x = [2.0, 3.0, 4.0]
+    l.layer_forward(x)
+    l.layer_output()
+    l.layer_debug_fwd(x)
 
 
 if __name__ == "__main__":
@@ -535,3 +585,4 @@ if __name__ == "__main__":
     # compare_with_numerical_gradient()
     # dense_layer_v2_2_forward_test()
     layer_as_matrix()
+    dense_layer_v5_forward_test()

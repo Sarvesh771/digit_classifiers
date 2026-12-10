@@ -1,2 +1,8 @@
 # IDE Config file
 .vscode/
+
+# Config scripts
+config_scripts/
+
+# OS Specific folders
+.DS_Store

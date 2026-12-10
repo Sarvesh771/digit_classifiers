@@ -3,6 +3,8 @@ import math
 import matplotlib.pyplot as plt
 import numpy as np
 
+from visual import function_header
+
 
 # designing the identity function for forward and back prop iterations
 def identity_single(x: float) -> float:
@@ -118,6 +120,11 @@ def relu(input):
 
 
 # Test cases
+def identity_test():
+    function_header(f"Executing test cases for identity function...")
+    print(f"identity([[41.0, 60.0]]) = {identity([[41.0], [60.0]])}")
+
+
 def step_test():
     print(f"Executing test cases for step function...")
     time.sleep(3)
@@ -135,5 +142,6 @@ def generate_sigmoid_plot_test():
 if __name__ == "__main__":
     print("----Running test cases for activations.py file----")
     time.sleep(3)
-    step_test()
-    generate_sigmoid_plot_test()
+    # step_test()
+    # generate_sigmoid_plot_test()
+    identity_test()

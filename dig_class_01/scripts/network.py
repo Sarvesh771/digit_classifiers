@@ -106,7 +106,7 @@ class Network_v2:
         self.dloss_dn_outs: list[float] = []
         output_len = len(self.network_output)
         for i in range(output_len):
-            # This depends on the error function used (derivative of error function / loss function)
+            # This depends on the error function used (derivative of loss function)
             diff = self.network_output[i] - target[i]
             self.dloss_dn_outs.append(2 * diff / output_len)
 
@@ -171,6 +171,9 @@ class Network_v2:
                 for i in range(len(neuron.weights)):
                     neuron.weights[i] -= learning_rate * neuron.dloss_dw[i]
                 neuron.bias -= learning_rate * neuron.dloss_db
+
+
+# to design Network version 3 corresponding to Denselayer version 5 (layer represented as matrix)
 
 
 def compare_analytical_numerical_grads():
