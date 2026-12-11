@@ -1,3 +1,15 @@
+"""
+Contains the following functions:
+1. compare_with_numerical_gradient()
+2. layer_as_matrix()
+3. neuron_forward_test()
+4. neuron_v2_forward_test()
+5. ten_neuron_fwd_test()
+6. dense_layer_v1_forward_test()
+7. dense_layer_v2_forward_test()
+8. dense_layer_v2_2_forward_test()
+9. dense_layer_v5_forward_test()
+"""
 import time
 import random
 from vector import dot
